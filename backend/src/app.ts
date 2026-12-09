@@ -50,3 +50,9 @@ export function createApp() {
 
   return app;
 }
+
+// Create Express application for Vercel
+const app = createApp();
+
+// Export Express application
+export default app;

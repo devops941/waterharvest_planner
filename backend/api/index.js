@@ -1,3 +1,3 @@
-const mod = require('../dist/vercel');
+const mod = require('../dist/app');
 
 module.exports = mod.default || mod;
