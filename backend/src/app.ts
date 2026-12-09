@@ -13,10 +13,9 @@ import { fail } from '@/utils/response';
 export function createApp() {
   const app = express();
 
-  const allowedOrigin = process.env.FRONTEND_URL || 'http://localhost:3000';
   app.use(
     cors({
-      origin: [allowedOrigin, 'http://127.0.0.1:3000'],
+      origin: true,
       credentials: true,
     }),
   );
@@ -31,7 +30,6 @@ export function createApp() {
         service: 'WaterHarvest Planner Backend API',
         status: 'ok',
         healthEndpoint: '/api/health',
-        frontendUrl: allowedOrigin,
       },
     });
   });

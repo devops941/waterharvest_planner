@@ -194,7 +194,6 @@ Then open **<http://localhost:3000>**. First-time flow:
 ```env
 PORT=5000
 MONGODB_URI=your-mongodb-atlas-connection-string
-FRONTEND_URL=http://localhost:3000
 ```
 
 ### Frontend — `frontend/.env.local`
@@ -400,7 +399,7 @@ npm run build         # next build
 |---------|--------------------|
 | Datasets/scenarios return `503` | `MONGODB_URI` not set or DB unreachable — check `backend/.env` and `/settings` |
 | Frontend can't reach API | `NEXT_PUBLIC_API_URL` wrong, or backend not running on `:5000` |
-| CORS errors | `FRONTEND_URL` in `backend/.env` must match the frontend origin |
+| CORS errors | Ensure the backend server allows your request origin in `backend/src/app.ts` |
 | "Seed from /data" finds nothing | Put `.csv` files in the project-root `data/` folder |
 | CSV rejected on upload | Check required columns & `yyyy-mm-dd` date format; fix flagged rows |
 | Port already in use | Change `PORT` (backend) or the `-p` flag (frontend) |
