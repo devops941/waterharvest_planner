@@ -42,7 +42,10 @@ function extractErrorMessage(err: unknown): string {
       return `HTTP ${ax.response.status}: ${ax.response.statusText}`;
     }
     if (ax.code === 'ERR_NETWORK' || ax.message.includes('Network Error')) {
-      return `Cannot reach backend API at ${API_BASE_URL}. Ensure the backend server is running on port 5000.`;
+      const hint = API_BASE_URL.includes('localhost')
+        ? 'Ensure the backend server is running on port 5000.'
+        : 'Check that the backend deployment is live, CORS is enabled, and Vercel Deployment Protection is disabled.';
+      return `Cannot reach backend API at ${API_BASE_URL}. ${hint}`;
     }
     return ax.message;
   }
